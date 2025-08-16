@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Krishna Janmashtami - Divine Celebration</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Playfair Display', serif;
+            overflow-x: hidden;
+            background: radial-gradient(ellipse at center, #1a237e 0%, #0d47a1 30%, #01579b  60%, #000051 100%);
+            min-height: 100vh;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Advanced animated background */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+            filter: blur(0.5px);
+        }
+
+        .particle.golden {
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.9) 0%, rgba(255, 193, 7, 0.6) 50%, transparent 80%);
+        }
+
+        .particle.blue {
+            background: radial-gradient(circle, rgba(100, 181, 246, 0.8) 0%, rgba(33, 150, 243, 0.4) 50%, transparent 80%);
+        }
+
+        .particle.peacock {
+            background: radial-gradient(circle, rgba(0, 230, 118, 0.7) 0%, rgba(76, 175, 80, 0.4) 50%, transparent 80%);
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg); 
+                opacity: 0.4; 
+                filter: blur(0.5px);
+            }
+            25% { 
+                transform: translateY(-30px) translateX(15px) rotate(90deg); 
+                opacity: 0.8; 
+                filter: blur(1px);
+            }
+            50% { 
+                transform: translateY(-20px) translateX(-10px) rotate(180deg); 
+                opacity: 1; 
+                filter: blur(0px);
+            }
+            75% { 
+                transform: translateY(-35px) translateX(20px) rotate(270deg); 
+                opacity: 0.6; 
+                filter: blur(0.8px);
+            }
+        }
+
+        /* Subtle moving background pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 120%;
+            height: 120%;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255, 215, 0, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(100, 181, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 60% 40%, rgba(0, 230, 118, 0.03) 0%, transparent 50%);
+            animation: patternMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes patternMove {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(-20px, -30px) rotate(120deg); }
+            66% { transform: translate(20px, -20px) rotate(240deg); }
+        }
+
+        /* Page 1 Enhanced Styles */
+        .page1 {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .title {
+            font-size: clamp(2.8rem, 7vw, 5rem);
+            background: linear-gradient(45deg, #FFD700, #FFA726, #FF8F00);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+            animation: titleGlow 3s ease-in-out infinite alternate;
+            position: relative;
+        }
+
+        .title::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.1), rgba(255, 167, 38, 0.1));
+            border-radius: 20px;
+            filter: blur(20px);
+            z-index: -1;
+        }
+
+        @keyframes titleGlow {
+            from { 
+                filter: brightness(1) drop-shadow(0 0 20px rgba(255, 215, 0, 0.6)); 
+            }
+            to { 
+                filter: brightness(1.2) drop-shadow(0 0 40px rgba(255, 215, 0, 0.8)); 
+            }
+        }
+
+        .subtitle {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #E1F5FE;
+            margin-top: 1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        /* Enhanced 3D Cube */
+        .cube-container {
+            width: 350px;
+            height: 350px;
+            perspective: 1200px;
+            margin: 3rem 0;
+            position: relative;
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateCube 15s infinite linear;
+        }
+
+        @keyframes rotateCube {
+            from { transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg); }
+            to { transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg); }
+        }
+
+        .cube-face {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.95) 0%, 
+                rgba(255, 193, 7, 0.9) 25%,
+                rgba(255, 167, 38, 0.85) 50%,
+                rgba(255, 193, 7, 0.9) 75%,
+                rgba(255, 215, 0, 0.95) 100%);
+            border: 3px solid #FFD700;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: #1a237e;
+            font-weight: bold;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.3);
+            box-shadow: 
+                0 0 40px rgba(255, 215, 0, 0.6),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .cube-face::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            pointer-events: none;
+        }
+
+        .cube-face .emoji {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        .cube-face.front { transform: rotateY(0deg) translateZ(175px); }
+        .cube-face.back { transform: rotateY(180deg) translateZ(175px); }
+        .cube-face.right { transform: rotateY(90deg) translateZ(175px); }
+        .cube-face.left { transform: rotateY(-90deg) translateZ(175px); }
+        .cube-face.top { transform: rotateX(90deg) translateZ(175px); }
+        .cube-face.bottom { transform: rotateX(-90deg) translateZ(175px); }
+
+        /* Enhanced Button */
+        .krishna-btn {
+            padding: 20px 60px;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #FFD700 0%, #FF8F00 50%, #FFD700 100%);
+            background-size: 200% 200%;
+            color: #1a237e;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            box-shadow: 
+                0 15px 35px rgba(255, 215, 0, 0.4),
+                0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            margin-top: 40px;
+            animation: buttonPulse 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes buttonPulse {
+            from { 
+                box-shadow: 
+                    0 15px 35px rgba(255, 215, 0, 0.4),
+                    0 5px 15px rgba(0, 0, 0, 0.2);
+            }
+            to { 
+                box-shadow: 
+                    0 20px 45px rgba(255, 215, 0, 0.6),
+                    0 8px 25px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        .krishna-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            transition: left 0.8s;
+        }
+
+        .krishna-btn::after {
+            content: '🪈';
+            position: absolute;
+            top: 50%;
+            right: 20px;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .krishna-btn:hover {
+            transform: translateY(-8px) scale(1.05);
+            background-position: 100% 0;
+            animation: none;
+            box-shadow: 
+                0 25px 55px rgba(255, 215, 0, 0.7),
+                0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .krishna-btn:hover::before {
+            left: 100%;
+        }
+
+        .krishna-btn:hover::after {
+            transform: translateY(-50%) scale(1.2) rotate(360deg);
+        }
+
+        /* Page 2 Enhanced Styles */
+        .page2 {
+            display: none;
+            min-height: 100vh;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .mantra-section {
+            text-align: center;
+            margin: 3rem 0;
+            padding: 3rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.1) 0%, 
+                rgba(100, 181, 246, 0.1) 50%, 
+                rgba(255, 215, 0, 0.1) 100%);
+            border-radius: 25px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .mantra {
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            font-size: clamp(1.8rem, 5vw, 3rem);
+            background: linear-gradient(45deg, #FFD700, #FFA726);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.8;
+            font-weight: 700;
+            opacity: 0;
+            animation: mantraGlow 4s ease-in-out infinite alternate;
+            margin-bottom: 2rem;
+        }
+
+        @keyframes mantraGlow {
+            from { 
+                filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.8)); 
+            }
+            to { 
+                filter: drop-shadow(0 0 40px rgba(255, 215, 0, 1)); 
+            }
+        }
+
+        .mantra-translation {
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: #E1F5FE;
+            font-style: italic;
+            opacity: 0.8;
+        }
+
+        .wishes-container {
+            max-width: 900px;
+            margin: 4rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            padding: 0 1rem;
+        }
+
+        .wish-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 215, 0, 0.1) 0%, 
+                rgba(100, 181, 246, 0.05) 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.3s ease;
+        }
+
+        .wish-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .wish-line {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: #E1F5FE;
+            line-height: 1.8;
+            text-align: center;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .wish-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            display: block;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+
+        /* Enhanced Back Button */
+        .back-btn {
+            position: fixed;
+            top: 2rem;
+            left: 2rem;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2) 0%, rgba(100, 181, 246, 0.2) 100%);
+            color: #FFD700;
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            backdrop-filter: blur(20px);
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.4) 0%, rgba(100, 181, 246, 0.4) 100%);
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.8);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .cube-container {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .cube-face {
+                width: 280px;
+                height: 280px;
+                font-size: 1.4rem;
+            }
+            
+            .cube-face .emoji {
+                font-size: 2.5rem;
+            }
+            
+            .cube-face.front,
+            .cube-face.back,
+            .cube-face.right,
+            .cube-face.left,
+            .cube-face.top,
+            .cube-face.bottom {
+                transform: rotateY(0deg) translateZ(140px);
+            }
+            
+            .cube-face.back { transform: rotateY(180deg) translateZ(140px); }
+            .cube-face.right { transform: rotateY(90deg) translateZ(140px); }
+            .cube-face.left { transform: rotateY(-90deg) translateZ(140px); }
+            .cube-face.top { transform: rotateX(90deg) translateZ(140px); }
+            .cube-face.bottom { transform: rotateX(-90deg) translateZ(140px); }
+
+            .wishes-container {
+                grid-template-columns: 1fr;
+            }
+
+            .krishna-btn {
+                padding: 15px 40px;
+                font-size: 1.4rem;
+            }
+        }
+
+        /* Enhanced Typewriter effect */
+        .typewriter {
+            border-right: 3px solid #FFD700;
+            animation: blink 1.2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #FFD700; }
+        }
+
+        /* Loading animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a237e 0%, #0d47a1 50%, #000051 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 1;
+            transition: opacity 1s ease;
+        }
+
+        .loader {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 215, 0, 0.3);
+            border-top: 4px solid #FFD700;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Background elements -->
+    <div class="bg-pattern"></div>
+    <div class="bg-particles" id="particles"></div>
+
+    <!-- Page 1 -->
+    <div class="page1" id="page1">
+        <div class="header-section">
+            <h1 class="title">✨ Happy Krishna Janmashtami ✨</h1>
+            <div class="subtitle">जय श्रीकृष्ण 🙏✨</div>
+        </div>
+        
+        <div class="cube-container">
+            <div class="cube">
+                <div class="cube-face front">
+                    <div class="emoji">🙏</div>
+                    <div>श्री कृष्ण</div>
+                </div>
+                <div class="cube-face back">
+                    <div class="emoji">🪈</div>
+                    <div>Govind</div>
+                </div>
+                <div class="cube-face right">
+                    <div class="emoji">💙</div>
+                    <div>Murari</div>
+                </div>
+                <div class="cube-face left">
+                    <div class="emoji">🦚</div>
+                    <div>Giridhar</div>
+                </div>
+                <div class="cube-face top">
+                    <div class="emoji">⭐</div>
+                    <div>Kanha</div>
+                </div>
+                <div class="cube-face bottom">
+                    <div class="emoji">🌸</div>
+                    <div>Madhav</div>
+                </div>
+            </div>
+        </div>
+        
+        <button class="krishna-btn" onclick="showPage2()">Divine Blessings🦚</button>
+    </div>
+
+    <!-- Page 2 -->
+    <div class="page2" id="page2">
+        <button class="back-btn" onclick="showPage1()">← Back</button>
+        
+        <div class="mantra-section">
+            <div class="mantra" id="mantra">
+                श्रीकृष्ण गोविन्द हरे मुरारे।<br>
+                हे नाथ नारायण वासुदेव॥
+            </div>
+            <div class="mantra-translation">
+               हरे कृष्ण हरे कृष्ण, कृष्ण कृष्ण हरे हरे ।🪷 <br>
+                 हरे राम हरे राम, राम राम हरे हरे ॥ 🙏
+            </div>
+        </div>
+        
+        <div class="wishes-container">
+            <div class="wish-card">
+                <div class="wish-icon">🕉️</div>
+                <div class="wish-line">May Lord Krishna's divine blessings bring peace and prosperity to your life</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🪷</div>
+                <div class="wish-line">On this sacred Janmashtami, may your devotion be rewarded with endless joy</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">📿</div>
+                <div class="wish-line">Let Krishna's teachings guide you towards righteousness and truth</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🎵</div>
+                <div class="wish-line">May the sound of his flute fill your heart with eternal bliss</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🌈</div>
+                <div class="wish-line">Wishing you a life as colorful and joyous as Krishna's divine leelas</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">👶</div>
+                <div class="wish-line">May Bal Gopal's innocence and wisdom illuminate your path</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">💫</div>
+                <div class="wish-line">Let this Janmashtami bring divine love and spiritual awakening</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🛡️</div>
+                <div class="wish-line">May Krishna's grace protect you from all sorrows and difficulties</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">🙏</div>
+                <div class="wish-line">On this holy day, may your prayers reach the lotus feet of Giridhar</div>
+            </div>
+            <div class="wish-card">
+                <div class="wish-icon">✨</div>
+                <div class="wish-line">Jai Shri Krishna! May his blessings be with you always and forever</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced particle system
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 80;
+            const particleTypes = ['golden', 'blue', 'peacock'];
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                const type = particleTypes[Math.floor(Math.random() * particleTypes.length)];
+                particle.className = `particle ${type}`;
+                
+                const size = Math.random() * 6 + 2;
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 6 + 6) + 's';
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Enhanced page transitions
+        function showPage2() {
+            gsap.to('#page1', {
+                opacity: 0,
+                scale: 0.9,
+                rotationY: -15,
+                duration: 1.2,
+                ease: "power3.inOut",
+                onComplete: () => {
+                    document.getElementById('page1').style.display = 'none';
+                    document.getElementById('page2').style.display = 'flex';
+                    animateMantraAndWishes();
+                }
+            });
+        }
+
+        function showPage1() {
+            gsap.to('#page2', {
+                opacity: 0,
+                scale: 0.9,
+                rotationY: 15,
+                duration: 1.2,
+                ease: "power3.inOut",
+                onComplete: () => {
+                    document.getElementById('page2').style.display = 'none';
+                    document.getElementById('page1').style.display = 'flex';
+                    gsap.fromTo('#page1', 
+                        { opacity: 0, scale: 0.9, rotationY: -15 },
+                        { opacity: 1, scale: 1, rotationY: 0, duration: 1.2, ease: "power3.inOut" }
+                    );
+                }
+            });
+        }
+
+        // Enhanced animations for page 2
+        function animateMantraAndWishes() {
+            const mantra = document.getElementById('mantra');
+            const wishCards = document.querySelectorAll('.wish-card');
+            
+            gsap.fromTo('#page2', 
+                { opacity: 0, scale: 0.9, rotationY: 15 },
+                { opacity: 1, scale: 1, rotationY: 0, duration: 1.2, ease: "power3.inOut" }
+            );
+            
+            gsap.to(mantra, {
+                opacity: 1,
+                y: 0,
+                duration: 2,
+                delay: 0.5,
+                ease: "power3.out"
+            });
+            
+            // Animate wish cards in a staggered manner
+            gsap.to(wishCards, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                stagger: 0.2,
+                delay: 1.5,
+                ease: "back.out(1.7)"
+            });
+
+            // Add typewriter effect to each wish card
+            wishCards.forEach((card, index) => {
+                const wishLine = card.querySelector('.wish-line');
+                setTimeout(() => {
+                    typeWriterEffect(wishLine, wishLine.textContent);
+                }, 2000 + (index * 200));
+            });
+        }
+
+        // Enhanced typewriter effect
+        function typeWriterEffect(element, text) {
+            const originalText = text;
+            element.textContent = '';
+            element.classList.add('typewriter');
+            let i = 0;
+            const speed = 30;
+            
+            function type() {
+                if (i < originalText.length) {
+                    element.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                } else {
+                    setTimeout(() => {
+                        element.classList.remove('typewriter');
+                    }, 1500);
+                }
+            }
+            
+            type();
+        }
+
+        // Enhanced mouse interaction
+        document.addEventListener('mousemove', (e) => {
+            if (Math.random() > 0.97) {
+                const colors = ['rgba(255, 215, 0, 0.8)', 'rgba(100, 181, 246, 0.6)', 'rgba(0, 230, 118, 0.7)'];
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                
+                const particle = document.createElement('div');
+                particle.style.cssText = `
+                    position: fixed;
+                    width: ${Math.random() * 8 + 4}px;
+                    height: ${Math.random() * 8 + 4}px;
+                    background: radial-gradient(circle, ${color} 0%, transparent 70%);
+                    border-radius: 50%;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    pointer-events: none;
+                    z-index: 1000;
+                `;
+                document.body.appendChild(particle);
+                
+                gsap.to(particle, {
+                    y: -150,
+                    x: (Math.random() - 0.5) * 100,
+                    opacity: 0,
+                    scale: 0,
+                    duration: 3,
+                    ease: "power2.out",
+                    onComplete: () => particle.remove()
+                });
+            }
+        });
+
+        // Add click ripple effect
+        document.addEventListener('click', (e) => {
+            const ripple = document.createElement('div');
+            ripple.style.cssText = `
+                position: fixed;
+                width: 10px;
+                height: 10px;
+                background: radial-gradient(circle, rgba(255, 215, 0, 0.6) 0%, transparent 70%);
+                border-radius: 50%;
+                left: ${e.clientX - 5}px;
+                top: ${e.clientY - 5}px;
+                pointer-events: none;
+                z-index: 1000;
+            `;
+            document.body.appendChild(ripple);
+            
+            gsap.to(ripple, {
+                scale: 20,
+                opacity: 0,
+                duration: 0.8,
+                ease: "power2.out",
+                onComplete: () => ripple.remove()
+            });
+        });
+
+        // Page initialization with loading screen
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide loading screen after delay
+            setTimeout(() => {
+                gsap.to('#loading', {
+                    opacity: 0,
+                    duration: 1,
+                    onComplete: () => {
+                        document.getElementById('loading').style.display = 'none';
+                        initializePage();
+                    }
+                });
+            }, 1500);
+        });
+
+        function initializePage() {
+            createParticles();
+            
+            // Enhanced entrance animations
+            gsap.timeline()
+                .fromTo('.title', 
+                    { opacity: 0, y: -80, rotationX: 90 },
+                    { opacity: 1, y: 0, rotationX: 0, duration: 1.5, ease: "back.out(1.7)" }
+                )
+                .fromTo('.subtitle',
+                    { opacity: 0, y: 30 },
+                    { opacity: 1, y: 0, duration: 1, ease: "power2.out" },
+                    '-=0.8'
+                )
+                .fromTo('.cube-container', 
+                    { opacity: 0, scale: 0.3, rotationY: 180 },
+                    { opacity: 1, scale: 1, rotationY: 0, duration: 2, ease: "elastic.out(1, 0.8)" },
+                    '-=0.5'
+                )
+                .fromTo('.krishna-btn', 
+                    { opacity: 0, y: 80, scale: 0.8 },
+                    { opacity: 1, y: 0, scale: 1, duration: 1.2, ease: "back.out(1.7)" },
+                    '-=0.3'
+                );
+
+            // Add hover effects to cube faces
+            document.querySelectorAll('.cube-face').forEach(face => {
+                face.addEventListener('mouseenter', () => {
+                    gsap.to(face, {
+                        scale: 1.05,
+                        boxShadow: '0 0 60px rgba(255, 215, 0, 0.8)',
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+                
+                face.addEventListener('mouseleave', () => {
+                    gsap.to(face, {
+                        scale: 1,
+                        boxShadow: '0 0 40px rgba(255, 215, 0, 0.6), inset 0 0 20px rgba(255, 255, 255, 0.2)',
+                        duration: 0.3,
+                        ease: "power2.out"
+                    });
+                });
+            });
+
+            // Add breathing animation to wish cards
+            gsap.to('.wish-card', {
+                scale: 1.02,
+                duration: 2,
+                ease: "power2.inOut",
+                yoyo: true,
+                repeat: -1,
+                stagger: {
+                    each: 0.3,
+                    repeat: -1,
+                    yoyo: true
+                }
+            });
+        }
+
+        // Add keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' || e.code === 'Enter') {
+                if (document.getElementById('page1').style.display !== 'none') {
+                    showPage2();
+                }
+                e.preventDefault();
+            } else if (e.code === 'Escape' || e.code === 'Backspace') {
+                if (document.getElementById('page2').style.display !== 'none') {
+                    showPage1();
+                }
+                e.preventDefault();
+            }
+        });
+
+        // Add performance optimization
+        let ticking = false;
+        function requestTick() {
+            if (!ticking) {
+                requestAnimationFrame(updateAnimations);
+                ticking = true;
+            }
+        }
+
+        function updateAnimations() {
+            // Update particle positions or other animations if needed
+            ticking = false;
+        }
+
+        // Add window resize handler
+        window.addEventListener('resize', () => {
+            // Recalculate positions if needed
+            requestTick();
+        });
+
+        // Add touch support for mobile
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (!touchStartX || !touchStartY) return;
+
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+
+            // Swipe gestures
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 50) {
+                    // Swipe left - go to page 2
+                    if (document.getElementById('page1').style.display !== 'none') {
+                        showPage2();
+                    }
+                } else if (diffX < -50) {
+                    // Swipe right - go to page 1
+                    if (document.getElementById('page2').style.display !== 'none') {
+                        showPage1();
+                    }
+                }
+            }
+
+            touchStartX = 0;
+            touchStartY = 0;
+        });
+
+        // Add accessibility features
+        document.addEventListener('focus', (e) => {
+            if (e.target.classList.contains('krishna-btn') || e.target.classList.contains('back-btn')) {
+                gsap.to(e.target, {
+                    scale: 1.05,
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            }
+        });
+
+        document.addEventListener('blur', (e) => {
+            if (e.target.classList.contains('krishna-btn') || e.target.classList.contains('back-btn')) {
+                gsap.to(e.target, {
+                    scale: 1,
+                    duration: 0.2,
+                    ease: "power2.out"
+                });
+            }
+        });
+    </script>
+</body>
+</html>
